@@ -48,7 +48,7 @@ function wpnsf_get_numeric_slug_posts(): array {
 	global $wpdb;
 
 	/** This filter is documented in wp-numeric-slug-fixer.php */
-	$excluded = (array) apply_filters( 'wpnsf_excluded_post_types', array( 'revision', 'nav_menu_item' ) );
+	$excluded = (array) apply_filters( 'wpnsf_excluded_post_types', array( 'revision', 'nav_menu_item', 'attachment' ) );
 
 	$type_clause = '';
 	if ( ! empty( $excluded ) ) {

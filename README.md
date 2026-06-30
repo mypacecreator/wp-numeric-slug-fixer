@@ -49,7 +49,7 @@ add_filter( 'wpnsf_prefix', function() {
 
 数字スラッグの修正処理から除外する投稿タイプを指定できる。保存時フィルターと管理画面ツールページの一括修正クエリの両方に適用される。
 
-デフォルトで `revision` と `nav_menu_item` が除外されている。カスタム投稿タイプなどを追加で除外したい場合に使用する。
+デフォルトで `revision`、`nav_menu_item`、`attachment` が除外されている。カスタム投稿タイプなどを追加で除外したい場合に使用する。
 
 ```php
 add_filter( 'wpnsf_excluded_post_types', function( array $types ): array {
