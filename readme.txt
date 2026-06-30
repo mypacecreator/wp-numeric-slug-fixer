@@ -4,7 +4,7 @@ Tags: slug, permalink, numeric, redirect, url
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ No. There is no stored configuration and nothing to clean up after uninstallatio
 
 == Changelog ==
 
+= 1.3.0 =
+* Change: Attachments (`attachment`) are now excluded from numeric slug fixing by default, both on save and in the bulk-fix Tools page. Attachment slugs don't conflict with the `%postname%` routing issue this plugin addresses.
+
 = 1.2.0 =
 * New: `wpnsf_excluded_post_types` filter to exclude specific post types from numeric slug fixing (both on save and in the bulk-fix Tools page).
 * Fix: Navigation menu items (`nav_menu_item`) are now excluded from the save-time filter; they always carry numeric slugs by design and should not be modified.
@@ -92,6 +95,9 @@ No. There is no stored configuration and nothing to clean up after uninstallatio
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+No database changes. Attachments are now excluded from numeric slug fixing by default; use the `wpnsf_excluded_post_types` filter to restore the previous behavior if needed.
 
 = 1.2.0 =
 No database changes. Navigation menu items are now correctly excluded from slug fixing. Use the new `wpnsf_excluded_post_types` filter to exclude additional post types if needed.

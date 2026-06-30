@@ -3,7 +3,7 @@
  * Plugin Name:       WP Numeric Slug Fixer
  * Plugin URI:        https://github.com/mypacecreator/wp-numeric-slug-fixer
  * Description:       Automatically prefixes numeric-only post slugs to prevent misrouting to date archives when the %postname% permalink structure is active.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Author:            mypacecreator
  * Author URI:        https://github.com/mypacecreator
  * License:           GPL-2.0-or-later
@@ -50,9 +50,9 @@ function wpnsf_fix_numeric_slug( array $data, array $postarr ): array {
 	 *
 	 * @since 1.2.0
 	 *
-	 * @param string[] $excluded Post type slugs to exclude. Default ['revision', 'nav_menu_item'].
+	 * @param string[] $excluded Post type slugs to exclude. Default ['revision', 'nav_menu_item', 'attachment'].
 	 */
-	$excluded = (array) apply_filters( 'wpnsf_excluded_post_types', array( 'revision', 'nav_menu_item' ) );
+	$excluded = (array) apply_filters( 'wpnsf_excluded_post_types', array( 'revision', 'nav_menu_item', 'attachment' ) );
 	if ( in_array( $data['post_type'], $excluded, true ) ) {
 		return $data;
 	}
